@@ -158,14 +158,14 @@ DoubleNode *DoublyLinkedList::detachValue(NodeValue value)
         return detachFirst();
     }
 
-    if (tailPtr->getValue() == value){
-        return detachLast();
-    }
-
     DoubleNode *currentPtr = headPtr->getNext();
 
-    while (currentPtr != nullptr && currentPtr != tailPtr){
+    while (currentPtr != nullptr){
         if (currentPtr->getValue() == value){
+            if (currentPtr == tailPtr){
+                return detachLast();
+            }
+
             DoubleNode *prevPtr = currentPtr->getPrev();
             DoubleNode *nextPtr = currentPtr->getNext();
 
@@ -274,7 +274,13 @@ bool DoublyLinkedList::deleteValue(NodeValue value)
 /// Return true if any node holds value.
 bool DoublyLinkedList::containsValue(NodeValue value) const
 {
-    // TODO: implement
+    for (const DoubleNode *node = headPtr; node != nullptr; node = node->getNext())
+    {
+        if (node->getValue() == value)
+        {
+            return true;
+        }
+    }
     return false;
 }
 
@@ -282,15 +288,23 @@ bool DoublyLinkedList::containsValue(NodeValue value) const
 /// then a newline). Return the number of printed values.
 int DoublyLinkedList::printForward() const
 {
-    // TODO: implement
-    return 0;
+    for (const DoubleNode *node = headPtr; node != nullptr; node = node->getNext())
+    {
+        std::visit([](const auto &value) { std::cout << value << ' '; }, node->getValue());
+    }
+    std::cout << '\n';
+    return count;
 }
 
 /// Print values tail -> head using prevPtr. Return the number of printed values.
 int DoublyLinkedList::printBackward() const
 {
-    // TODO: implement
-    return 0;
+    for (const DoubleNode *node = tailPtr; node != nullptr; node = node->getPrev())
+    {
+        std::visit([](const auto &value) { std::cout << value << ' '; }, node->getValue());
+    }
+    std::cout << '\n';
+    return count;
 }
 
 /// Return count.
@@ -376,15 +390,23 @@ bool StdDoublyLinkedList::containsValue(NodeValue value) const
 /// Print head -> tail (same format as Part 2). Return the number of values.
 int StdDoublyLinkedList::printForward() const
 {
-    // TODO: implement
-    return 0;
+    for (const NodeValue &entry : data)
+    {
+        std::visit([](const auto &value) { std::cout << value << ' '; }, entry);
+    }
+    std::cout << '\n';
+    return length();
 }
 
 /// Print tail -> head (same format as Part 2). Return the number of values.
 int StdDoublyLinkedList::printBackward() const
 {
-    // TODO: implement
-    return 0;
+    for (auto it = data.rbegin(); it != data.rend(); ++it)
+    {
+        std::visit([](const auto &value) { std::cout << value << ' '; }, *it);
+    }
+    std::cout << '\n';
+    return length();
 }
 
 /// size() returns size_t, length() returns int.
