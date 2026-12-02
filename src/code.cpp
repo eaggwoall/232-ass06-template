@@ -370,6 +370,7 @@ bool StdDoublyLinkedList::deleteValue(NodeValue value)
 bool StdDoublyLinkedList::containsValue(NodeValue value) const
 {
     // TODO: implement
+    return std::find(data.begin(), data.end(), value) != data.end();
 }
 
 /// Print head -> tail (same format as Part 2). Return the number of values.
