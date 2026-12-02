@@ -358,7 +358,7 @@ bool StdDoublyLinkedList::deleteValue(NodeValue value)
     auto it = std::find(data.begin(), data.end(), value);
 
     if (it == data.end()){
-        return false;
+        return fale;
     }
 
     data.erase(it);
